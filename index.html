@@ -652,14 +652,13 @@ import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPe
 
 /* ============ FIREBASE ============ */
 const configComodato = { apiKey:"AIzaSyCH_t074MvkJn-qVMvCtLfEMaQHf_e_d7M", authDomain:"manutencao-comodato.firebaseapp.com", projectId:"manutencao-comodato", storageBucket:"manutencao-comodato.firebasestorage.app", messagingSenderId:"89709396101", appId:"1:89709396101:web:22ee225ffa806e07a269ec" };
-const configProducao = { apiKey:"AIzaSyDY5ma_NbCmZ2dyXUjKm6GZQ3ibhwgcdmI", authDomain:"montecastelo-a0764.firebaseapp.com", projectId:"montecastelo-a0764", storageBucket:"montecastelo-a0764.firebasestorage.app", messagingSenderId:"158891969912", appId:"1:158891969912:web:0541e828e0e0743cef0c8d" };
 
 const appC = initializeApp(configComodato);
-const appProd = initializeApp(configProducao, 'producao');
 const dbC = getFirestore(appC);
-const dbProd = getFirestore(appProd);
+// Produlog: desde a migração, os dados dele moram no próprio Comodato, nas
+// coleções com prefixo pl_ (antes era o projeto montecastelo-a0764).
+const dbProd = dbC;
 const auth = getAuth(appC);
-const authProd = getAuth(appProd);
 
 /* ============ ESTADO ============ */
 var pagina='painel', sessaoEmail='', currentRole=null, currentAtivo=false, podeEditar=false;
@@ -3524,11 +3523,7 @@ function liberar(d){
     cfgProduto={}; s.docs.forEach(function(x){ cfgProduto[x.id]=x.data(); }); render();
   });
 
-  // PRODULOG: as regras do projeto montecastelo-a0764 hoje permitem leitura
-  // sem autenticação (o Produlog não usa Firebase Auth). Por isso ligamos os
-  // listeners aqui direto, sem depender do onAuthStateChanged(authProd).
-  // Se um dia o Produlog ganhar Auth, o callback abaixo cobre o caso e a
-  // função é idempotente (guardada por if(subs.mps) return).
+  // PRODULOG: coleções pl_ no próprio Comodato; mesma sessão, mesmo login.
   ligarProdulog();
 
   ouvir('folhaMensal', collection(dbC,'folhaMensal'), function(s){
@@ -3552,42 +3547,42 @@ function liberar(d){
   render();
 }
 function ligarProdulog(){
-  ouvir('materiasPrimas', collection(dbProd,'materiasPrimas'), function(s){
+  ouvir('materiasPrimas', collection(dbProd,'pl_materiasPrimas'), function(s){
     mps=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); });
     mps.forEach(function(m){ if(m.codigo==null) m.codigo=m.firestoreId; });
     ultimaCarga=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     render();
   });
 
-  ouvir('comprasMP', collection(dbProd,'comprasMP'), function(s){
+  ouvir('comprasMP', collection(dbProd,'pl_comprasMP'), function(s){
     comprasMP=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); }); render();
   });
 
-  ouvir('massasList', collection(dbProd,'massasList'), function(s){
+  ouvir('massasList', collection(dbProd,'pl_massasList'), function(s){
     massas=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); });
     indexarReceitas(); render();
   });
 
-  ouvir('recheiosList', collection(dbProd,'recheiosList'), function(s){
+  ouvir('recheiosList', collection(dbProd,'pl_recheiosList'), function(s){
     recheios=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); }); render();
   });
 
-  ouvir('produtosConfeitaria', collection(dbProd,'produtosConfeitaria'), function(s){
+  ouvir('produtosConfeitaria', collection(dbProd,'pl_produtosConfeitaria'), function(s){
     produtosConf=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); });
     montarProdutos(); render();
   });
 
-  ouvir('quadraProdutosCustom', collection(dbProd,'quadraProdutosCustom'), function(s){
+  ouvir('quadraProdutosCustom', collection(dbProd,'pl_quadraProdutosCustom'), function(s){
     quadraProdutos=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); });
     montarProdutos(); render();
   });
 
-  ouvir('quadraKitsCustom', collection(dbProd,'quadraKitsCustom'), function(s){
+  ouvir('quadraKitsCustom', collection(dbProd,'pl_quadraKitsCustom'), function(s){
     quadraKits=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); });
     montarProdutos(); render();
   });
 
-  ouvir('embalagens', collection(dbProd,'embalagens'), function(s){
+  ouvir('embalagens', collection(dbProd,'pl_embalagens'), function(s){
     embalagens=s.docs.map(function(x){ return Object.assign({ firestoreId:x.id }, x.data()); }); render();
   });
 }
@@ -3844,7 +3839,6 @@ onAuthStateChanged(auth, function(user){
   if(user){ overlay.style.display='none'; iniciarSessao(user); }
   else { overlay.style.display='flex'; document.getElementById('app').style.display='none'; document.getElementById('s-negado').style.display='none'; }
 });
-onAuthStateChanged(authProd, function(u){ if(u) ligarProdulog(); });
 
 function entrar(){
   var em=(emailEl.value||'').trim(), pw=(senhaEl.value||'').trim();
@@ -3854,12 +3848,9 @@ function entrar(){
   var lembrar=document.getElementById('authLembrar').checked;
   var persist=lembrar?browserLocalPersistence:browserSessionPersistence;
   setPersistence(auth, persist)
-    .then(function(){ return setPersistence(authProd, persist).catch(function(e){ console.warn('Persistência Produlog:',e.code||e.message); }); })
     .then(function(){ return signInWithEmailAndPassword(auth, em, pw); })
     .then(function(){
       try{ if(lembrar) localStorage.setItem('mc_last_email',em); else localStorage.removeItem('mc_last_email'); }catch(e){}
-      return signInWithEmailAndPassword(authProd, em, pw)
-        .catch(function(e2){ console.warn('Login Produlog falhou:',e2.code||e2.message); });
     })
     .catch(function(e){ console.error('login:',e); erro.textContent=e.code||'Erro ao entrar'; })
     .then(function(){ btn.disabled=false; });
@@ -3871,7 +3862,6 @@ try{ var le=localStorage.getItem('mc_last_email'); if(le){ emailEl.value=le; } }
 
 window.sair=function(){
   signOut(auth).catch(function(e){ console.warn(e); });
-  signOut(authProd).catch(function(e){ console.warn(e); });
 };
 
 /* restaura última página */
