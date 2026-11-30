@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-mc="financeiro" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Custos · Monte Castelo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem('mc_custos_theme');document.documentElement.setAttribute('data-theme',_t==='light'?'light':'dark');}catch(e){}</script>
 <style>
 :root{
   --bg:#0f111a; --card:#191c29; --card-2:#212536; --text:#e7e9f0; --muted:#868da3;
@@ -53,40 +54,195 @@ a{color:var(--primary)}
 .btn-danger{background:transparent;color:var(--red);border:1px solid var(--red)}
 .err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px}
 
-/* SHELL */
+/* ===== MOLDE DOS APPS (nov/2026, área Financeiro = roxo): menu 225px fixo ou 64px suspenso ===== */
 #app{display:none;min-height:100vh}
-.shell{display:flex;min-height:100vh}
-.side{width:56px;background:var(--sidebar);border-right:1px solid var(--border);padding:18px 8px;display:flex;flex-direction:column;gap:3px;position:fixed;left:0;top:0;height:100vh;overflow-x:hidden;overflow-y:auto;z-index:60;transition:width .16s ease, box-shadow .16s ease;white-space:nowrap}
-.side:hover,.side.pin{width:214px;padding:18px 12px;box-shadow:6px 0 24px rgba(0,0,0,.28)}
-html[data-theme="light"] .side:hover,html[data-theme="light"] .side.pin{box-shadow:6px 0 24px rgba(20,25,45,.10)}
-.side.pin{box-shadow:none;border-right:1px solid var(--border)}
-.side .lbl{opacity:0;transition:opacity .12s ease}
-.side:hover .lbl,.side.pin .lbl{opacity:1}
-.shell>main{margin-left:56px;transition:margin-left .16s ease}
-.side.pin ~ main{margin-left:214px}
-.side-ico{display:inline-block;width:22px;flex:0 0 22px;text-align:center;font-size:15px}
-.pinbtn{position:absolute;top:14px;right:9px;background:none;border:none;color:var(--muted);font-size:14px;padding:2px 5px;border-radius:6px;opacity:0;transition:opacity .12s}
-.side:hover .pinbtn,.side.pin .pinbtn{opacity:1}
+.side{position:fixed;left:0;top:0;bottom:0;width:64px;background:var(--sidebar);border-right:1px solid var(--border);
+      padding:22px 10px;display:flex;flex-direction:column;gap:3px;overflow-x:hidden;overflow-y:auto;z-index:60;
+      transition:width .16s ease;white-space:nowrap;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+.side>*{flex-shrink:0}
+.side:hover,.side.pin{width:225px;padding:22px 12px}
+.side:hover:not(.pin){box-shadow:14px 0 40px rgba(0,0,0,.45)}
+html[data-theme="light"] .side:hover:not(.pin){box-shadow:14px 0 40px rgba(20,20,40,.14)}
+.side .lbl{transition:opacity .12s}
+.side:not(.pin):not(:hover) .lbl{opacity:0}
+.side-logo{padding:0 4px 12px;cursor:pointer}
+.side-logo .brand-logo-box{height:44px;width:auto;margin:0 26px}
+.side-logo .logo-mini{display:none;font-size:20px;text-align:center}
+.side:not(.pin):not(:hover) .side-logo .brand-logo-box,.side:not(.pin):not(:hover) .side-logo .brand-cap{display:none}
+.side:not(.pin):not(:hover) .side-logo .logo-mini{display:block}
+.side-logo .brand-cap{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px;text-align:left;padding-left:4px}
+.pinbtn{position:absolute;top:20px;right:12px;width:30px;height:30px;padding:0;font-size:16px;border-radius:8px;
+        background:none;border:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .pinbtn:hover{background:var(--card-2);color:var(--text)}
-.side.pin .pinbtn{color:var(--primary)}
-.edge{position:fixed;left:0;top:0;width:8px;height:100vh;z-index:59}
-.side-logo{font-size:16px;font-weight:700;padding:0 6px 14px;letter-spacing:-.3px;overflow:hidden}
-/* recolhida mostra só a marca compacta; expandida mostra o logo da Monte Castelo */
-.side-logo .brand-logo-box,.side-logo .brand-cap{display:none}
-.side:hover .side-logo .brand-logo-box,.side.pin .side-logo .brand-logo-box{display:block;height:44px}
-.side:hover .side-logo .brand-cap,.side.pin .side-logo .brand-cap{display:block;text-align:left;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px;padding-left:2px}
-.side:hover .side-logo .logo-mini,.side.pin .side-logo .logo-mini{display:none}
-.side-logo span{color:var(--primary)}
-.navbtn{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;background:none;border:none;color:var(--muted);font-size:13.5px;font-weight:500;text-align:left;width:100%}
+.side:not(.pin):not(:hover) .pinbtn{display:none}
+.side-sec{display:flex;align-items:center;gap:10px;padding:12px 8px 4px;font-size:12px;color:var(--muted)}
+.side-sec::after{content:'';flex:1;height:1px;background:var(--border)}
+.side:not(.pin):not(:hover) .side-sec{font-size:0;gap:0;padding:12px 6px 4px}
+.navbtn{display:flex;align-items:center;gap:12px;min-height:38px;padding:8px 12px;border-radius:10px;background:none;
+        border:none;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:500;text-align:left;width:100%;cursor:pointer;position:relative}
 .navbtn:hover{background:var(--card-2);color:var(--text)}
-.navbtn.on{background:var(--side-active);color:var(--side-active-text);font-weight:600}
+.navbtn.on{background:var(--primary);color:#fff;font-weight:600;box-shadow:0 6px 20px var(--prim-sombra)}
+.side:not(.pin):not(:hover) .navbtn{padding:8px 0;justify-content:center;gap:0}
+.side:not(.pin):not(:hover) .navbtn .lbl{display:none}
+.side-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;flex:0 0 22px}
+.lab-m{display:none}
+.so-cel-nav{display:none!important}
 .side-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
-.uline{display:flex;align-items:center;gap:9px;padding:6px 10px}
+.uline{display:flex;align-items:center;gap:9px;padding:6px}
 .uav{width:29px;height:29px;flex:0 0 29px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
 .uinfo{min-width:0}
 .uname{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .urole{font-size:10.5px;color:var(--muted)}
-main{flex:1;min-width:0;padding:22px 26px 60px}
+.sair-btn{width:100%;background:none;border:1px solid var(--border);color:var(--muted);font:600 12.5px 'Archivo',sans-serif;padding:7px 13px;border-radius:9px;cursor:pointer}
+.sair-btn:hover{border-color:var(--text);color:var(--text)}
+.side:not(.pin):not(:hover) .side-foot .sair-btn{display:none}
+main{margin-left:64px;padding:22px 26px 60px;min-width:0;overflow-x:clip;transition:margin-left .16s}
+.side.pin ~ main{margin-left:225px}
+/* topo: título à esquerda; ⚠, base dos valores, atalhos, claro/escuro e horário à direita */
+.top-r{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.luabtn.kb{font-size:14px}
+#freshness{font-size:11px;color:var(--muted)}
+#topo-m{display:none}
+.acoes-cel{display:none}
+.hb-grid{display:none}
+body[data-pg="hoje"] .hb-grid{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:20px}
+/* tela inicial: ações em bolinhas e "Para fazer hoje" (as mesmas pendências do ⚠) */
+.ac-aba{display:flex;justify-content:space-between;align-items:flex-start;width:calc(100% - 24px);margin:0 12px;height:42px;padding:10px 16px 0;
+   border-radius:16px 16px 0 0;border:1px solid var(--border);border-bottom:0;background:var(--card-2);box-shadow:inset 0 2px 0 var(--primary);
+   color:var(--text);font:600 13.5px 'Archivo',sans-serif;cursor:pointer}
+.ac-aba span:last-child{color:var(--muted);font-weight:600}
+.ac-card{display:flex;justify-content:space-around;margin-top:-12px;position:relative;border-radius:20px;background:var(--card);border:1px solid var(--border);padding:13px 4px 11px;box-shadow:var(--shadow)}
+.ac-b{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--text);font:600 12.5px 'Archivo',sans-serif;cursor:pointer;width:84px;padding:0}
+.ac-b i{width:46px;height:46px;border-radius:50%;background:var(--card-2);display:flex;align-items:center;justify-content:center;color:var(--text);transition:transform .12s}
+.ac-b:hover i{transform:translateY(-2px)}
+.ac-b.p i{background:var(--primary);color:#fff;box-shadow:0 8px 20px var(--prim-sombra)}
+.pf{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
+.pf-tit{font-size:15px;font-weight:700;margin-bottom:6px}
+.pf-it{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid var(--border);cursor:pointer}
+.pf-it:first-of-type{border-top:0}
+.pf-it:hover .pf-t{text-decoration:underline}
+.pf-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:6px}
+.pf-t{font-size:13.5px;font-weight:600}
+.pf-s{font-size:12px;color:var(--muted)}
+.pf-ok{font-size:13px;color:var(--muted);padding:6px 2px}
+@media(min-width:901px){
+  body[data-pg="hoje"]{background:radial-gradient(70% 380px at 62% -90px, rgba(var(--area-rgb),.24) 0%, rgba(var(--area-rgb),.07) 50%, rgba(var(--area-rgb),0) 78%) no-repeat, var(--bg)}
+  html[data-theme="light"] body[data-pg="hoje"]{background:radial-gradient(70% 380px at 62% -90px, rgba(var(--area-rgb),.12) 0%, rgba(var(--area-rgb),0) 75%) no-repeat, var(--bg)}
+  body[data-pg="hoje"] .topbar h1{font-size:28px;font-weight:800;letter-spacing:-.7px}
+  body[data-pg="hoje"] .topbar .h1sub{font-size:14px}
+  body[data-pg="hoje"] .topbar .top-r{gap:4px;height:46px;padding:0 6px;border-radius:23px;border:1px solid var(--border);background:var(--card)}
+  body[data-pg="hoje"] .topbar .top-r .luabtn,body[data-pg="hoje"] .topbar .top-r .warnbtn{width:36px;height:36px;border:0!important;background:transparent!important;border-radius:50%}
+  body[data-pg="hoje"] .topbar .top-r #freshness{padding:0 8px}
+  .acoes-cel{display:block}
+}
+/* listas longas: "Mostrar mais" no fim */
+.mais-lin{display:block;width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--card-2);color:var(--text);
+          font:600 13px 'Archivo',sans-serif;cursor:pointer}
+.mais-lin:hover{border-color:var(--primary)}
+/* Guia do app */
+.gu-wrap{display:grid;grid-template-columns:minmax(0,760px) 230px;gap:28px;align-items:start}
+.gu-txt{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 26px;line-height:1.6;font-size:14px}
+.gu-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--border)}
+.gu-topo .mini{font-size:12px;color:var(--muted);margin-top:2px}
+.gu-sec{padding-top:14px;scroll-margin-top:16px}
+.gu-sec h2{font-size:16.5px;font-weight:700;margin:6px 0 6px}
+.gu-sec p{margin:0 0 8px}
+.gu-sec ul{margin:0 0 10px 20px}
+.gu-sec li{margin:3px 0}
+.gu-dica{background:var(--prim-suave);border-left:3px solid var(--primary);border-radius:8px;padding:9px 12px;margin:8px 0 10px;font-size:13px}
+.gu-ind{position:sticky;top:18px;display:flex;flex-direction:column;gap:2px}
+.gu-ind-t{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 8px 6px}
+.gu-li{display:flex;gap:8px;align-items:flex-start;text-align:left;background:none;border:0;color:var(--muted);font:500 13px 'Archivo',sans-serif;padding:6px 8px;border-radius:8px;cursor:pointer}
+.gu-li span{font-family:'JetBrains Mono',monospace;font-size:11px;min-width:16px;padding-top:1px}
+.gu-li:hover{background:var(--card-2);color:var(--text)}
+/* TAMANHO DA TELA: notebook (até 1400px) menu encolhido e filtros compactos; acima de 2400px largura máxima */
+@media (max-width:1400px) and (min-width:901px){
+  main{padding:18px 20px 50px}
+  .tools{gap:7px;margin-bottom:12px}
+  .tools input,.tools select{min-width:118px}
+  .tw:not(.planilha) th,.tw:not(.planilha) td{padding:8px 8px}
+}
+@media (min-width:2400px){ main > *{max-width:2100px;margin-left:auto;margin-right:auto} }
+/* conta (bolinha do topo no celular) e "Mais" */
+.conta-l{display:flex;flex-direction:column;gap:8px}
+.conta-b{height:50px;border-radius:14px;border:1px solid var(--border);background:var(--card-2);color:var(--text);font:600 15px 'Archivo',sans-serif;cursor:pointer;text-align:left;padding:0 16px;display:flex;align-items:center;gap:10px;width:100%}
+.conta-b.sair{color:var(--red)}
+.conta-b svg{width:19px;height:19px;flex:0 0 19px}
+.conta-info{font-size:12px;color:var(--muted);margin-top:6px}
+.conta-base{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 8px;font-size:13px;color:var(--muted)}
+/* ===== CELULAR · formato novo (nov/2026, modelo: Comercial e Logística) — até 900px; o computador não muda ===== */
+@media(max-width:900px){
+  body{background:radial-gradient(110% 340px at 50% -70px, rgba(var(--area-rgb),.30) 0%, rgba(var(--area-rgb),.09) 48%, rgba(var(--area-rgb),0) 78%) no-repeat, var(--bg)!important}
+  html[data-theme="light"] body{background:radial-gradient(110% 340px at 50% -70px, rgba(var(--area-rgb),.16) 0%, rgba(var(--area-rgb),0) 75%) no-repeat, var(--bg)!important}
+  /* barra de baixo: pílula escura flutuante, nome curto embaixo; continua escura no claro */
+  .side,.side:hover,.side.pin{top:auto;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;width:auto!important;height:auto;
+        flex-direction:row;overflow:visible;gap:0;justify-content:space-between;padding:6px!important;border-radius:34px;
+        background:rgba(21,21,23,.96)!important;border:1px solid #2a2a2f!important;box-shadow:0 14px 30px -10px rgba(0,0,0,.55)!important;z-index:800}
+  .side-logo,.side-sec,.side-foot,.pinbtn,.navbtn.so-desk,body.is-admin .navbtn.admin-only.so-desk{display:none!important}
+  .so-cel-nav{display:flex!important}
+  .side .lbl{opacity:1!important}
+  .navbtn{flex:1 1 0!important;width:auto!important;min-width:0!important;flex-direction:column!important;gap:3px!important;min-height:56px;border-radius:26px;
+          padding:0!important;justify-content:center;color:#c9c9cf!important;box-shadow:none!important;background:transparent!important}
+  .navbtn .lab-d{display:none}
+  .navbtn .lab-m{display:inline!important;font-size:10.5px;font-weight:600;color:#8d8d95}
+  .navbtn.on{background:#2b2b30!important;color:#fff!important}
+  .navbtn.on .lab-m{color:#fff}
+  .navbtn.on .side-ico{color:var(--primary)}
+  .navbtn .side-ico{width:auto;flex:none}
+  .navbtn .side-ico svg{width:22px;height:22px}
+  main,.side.pin ~ main{margin-left:0;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(100px + env(safe-area-inset-bottom,0px))}
+  /* topo: bolinha da conta · logo e nome do app · pílula de ícones */
+  #topo-m{display:grid!important;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;margin:2px 0 14px}
+  .tm-av{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font:700 16px 'Archivo',sans-serif;cursor:pointer}
+  .tm-logo{display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:0}
+  .tm-img{display:block;height:32px;width:118px;background:var(--logo-light) no-repeat center/contain}
+  html[data-theme="dark"] .tm-img{background-image:var(--logo-gold)}
+  .tm-logo small{font-size:9px;letter-spacing:.24em;font-weight:700;color:var(--muted);margin-top:3px}
+  .tm-grupo{display:flex;align-items:center;gap:0;height:44px;padding:0 4px;border-radius:22px;border:1px solid var(--border);background:var(--card)}
+  .tm-grupo .luabtn,.tm-grupo .warnbtn{width:36px;height:36px;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--text);border-radius:50%;
+     display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+  .tm-grupo .warnbtn{color:var(--amber);font-size:17px}
+  .tm-grupo .warnbadge{top:1px;right:0}
+  .tm-grupo .warnpop{right:-6px}
+  .topbar .top-r{display:none}
+  .topbar{margin-bottom:14px}
+  .topbar h1{font-size:27px;letter-spacing:-.6px;font-weight:800}
+  body[data-pg="hoje"] .topbar{text-align:center;justify-content:center}
+  body[data-pg="hoje"] .topbar > div:first-child{width:100%}
+  body[data-pg="hoje"] .topbar h1{font-size:30px}
+  body[data-pg="hoje"] .hb-grid{grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+  .acoes-cel{display:block}
+  .ac-aba{width:calc(100% - 20px);margin:0 10px;height:50px;padding:13px 16px 0;border-radius:18px 18px 0 0;font-size:14.5px}
+  .ac-card{margin-top:-14px;border-radius:22px;padding:15px 4px 13px}
+  .ac-b{width:78px;gap:8px}
+  .ac-b i{width:56px;height:56px}
+  .card,.pf,.tw,.gu-txt{border-radius:20px}
+  .tools input[type=text]{border-radius:24px;padding-left:16px}
+  .tools input,.tools select{min-width:0;flex:1 1 140px}
+  input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{font-size:16px}
+  .gu-wrap{grid-template-columns:1fr}
+  .gu-ind{display:none}
+  .gu-txt{padding:18px 16px}
+  #mc-voltar-hub{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:600px){
+  .grid.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpis .card{padding:11px 12px}
+  .kval{font-size:20px}
+  .kpis .khint{display:none}
+  /* listas viram cartões no celular: cada linha um cartão, com o nome da coluna ao lado do valor */
+  .tw:not(.planilha){background:transparent;border:0;box-shadow:none}
+  .tw:not(.planilha) table,.tw:not(.planilha) tbody{display:block}
+  .tw:not(.planilha) thead{display:none}
+  .tw:not(.planilha) tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 14px;margin-bottom:8px;border-radius:18px;background:var(--card);border:1px solid var(--border)}
+  .tw:not(.planilha) td{display:flex;flex-direction:column;align-items:flex-start;padding:0;border:0;white-space:normal;text-align:left!important;font-size:13px;min-width:0}
+  .tw:not(.planilha) td::before{content:attr(data-l);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .tw:not(.planilha) td.cel-t{grid-column:1/-1;order:-1;font-size:14.5px;font-weight:700}
+  .tw:not(.planilha) td.cel-t::before{display:none}
+  .tw:not(.planilha) td:empty{display:none}
+  .tw:not(.planilha) .nm{max-width:none}
+}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 h1{font-size:21px;font-weight:700;letter-spacing:-.4px}
 .h1sub{font-size:12px;color:var(--muted);margin-top:2px}
@@ -105,13 +261,18 @@ h1{font-size:21px;font-weight:700;letter-spacing:-.4px}
 
 /* TABLE */
 .tw{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
-.tscroll{overflow:auto;max-height:calc(100vh - 232px)}
+/* listas: a página rola, o cabeçalho fica preso no topo (regra dos apps). Planilha larga (.planilha) tem caixa própria. */
+.tw{overflow:visible}
+.tscroll{overflow:visible}
 .tw thead th{position:sticky;top:0;z-index:4}
+.tw thead tr:first-child th:first-child{border-top-left-radius:13px}.tw thead tr:first-child th:last-child{border-top-right-radius:13px}
+.tw.planilha{overflow:hidden}
+.tw.planilha .tscroll{overflow:auto;max-height:calc(100vh - 232px)}
 /* detalhe tem duas linhas de cabecalho: grupo em cima, colunas embaixo */
 .tdet thead tr:first-child th{top:0;height:26px}
 .tdet thead tr:nth-child(2) th{top:26px}
 .tdet thead .stk{z-index:7}
-#page-detalhe .tscroll{max-height:calc(100vh - 286px)}
+#page-detalhe .tw.planilha .tscroll{max-height:calc(100vh - 286px)}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;padding:10px 12px;background:var(--card-2);border-bottom:1px solid var(--border);white-space:nowrap}
 th.r,td.r{text-align:right}
@@ -122,6 +283,7 @@ th.sortable{cursor:pointer;user-select:none;transition:color .1s}
 th.sortable:hover{color:var(--text);background:var(--card)}
 th.ord-on{color:var(--primary)}
 .nm{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw:not(.planilha) .nm{white-space:normal;min-width:150px;max-width:320px;line-height:1.3}
 .clickrow{cursor:pointer}
 .empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:13px}
 
@@ -131,6 +293,7 @@ th.ord-on{color:var(--primary)}
 .navbtn.oculta{display:none !important}
 body.is-admin .admin-only{display:block !important}
 body.is-admin button.admin-only{display:inline-flex !important;align-items:center}
+body.is-admin .navbtn.admin-only{display:flex !important}
 .tdet{font-size:12px}
 .tdet th,.tdet td{padding:7px 10px}
 .tdet th.grp{text-align:center;font-size:10px;letter-spacing:.8px;background:var(--card)}
@@ -241,20 +404,13 @@ body.is-admin button.admin-only{display:inline-flex !important;align-items:cente
 .wfbar i{display:block;height:100%}
 
 @media(max-width:900px){
-  .shell{flex-direction:column}
-  .side,.side:hover,.side.pin{width:100%;flex:none;height:auto;position:static;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:10px;gap:6px;align-items:center;box-shadow:none;transition:none}
-  .side .lbl{opacity:1}
-  .pinbtn,.edge{display:none}
-  .side-logo{display:none}
-  .shell>main,.side.pin ~ main{margin-left:0}
-  .side-logo{display:none}
-  .side-foot{margin:0;padding:0;border:none;border-left:1px solid var(--border);padding-left:8px}
-  .uinfo{display:none}
-  .navbtn{white-space:nowrap;width:auto;padding:8px 12px}
-  main{padding:16px 14px 50px}
   .wfrow{grid-template-columns:1fr 78px 46px}
-  .tscroll,#page-detalhe .tscroll{max-height:none}
 }
+</style>
+<link rel="stylesheet" href="https://monte-castelo-ind.github.io/mc-base.css?v=1">
+<style>
+/* depois do mc-base: ajustes do Custos */
+.basebtn.on{background:var(--primary);color:#fff}
 </style>
 </head>
 <body>
@@ -282,41 +438,51 @@ body.is-admin button.admin-only{display:inline-flex !important;align-items:cente
 
 <div id="app">
 <div class="shell">
-  <div class="edge" id="sideEdge"></div>
   <nav class="side" id="sidebar">
-    <button class="pinbtn" id="pinBtn" onclick="togglePin(event)" title="Fixar menu aberto">◨</button>
-    <div class="side-logo">
-      <span class="side-ico logo-mini">◰</span>
+    <button class="pinbtn" id="pinBtn" onclick="togglePin()" title="Fixar menu aberto">⇤</button>
+    <div class="side-logo" onclick="location.href='https://monte-castelo-ind.github.io/'" title="Voltar para a lista de apps">
+      <div class="side-ico logo-mini">♜</div>
       <div class="brand-logo-box"></div>
       <div class="brand-cap">Custos</div>
     </div>
-    <button class="navbtn on" data-p="painel" onclick="nav('painel')"><span class="side-ico">◧</span><span class="lbl">Painel</span></button>
-    <button class="navbtn" data-p="produtos" onclick="nav('produtos')"><span class="side-ico">≣</span><span class="lbl">Produtos</span></button>
-    <button class="navbtn" data-p="receitas" onclick="nav('receitas')"><span class="side-ico">◈</span><span class="lbl">Receitas</span></button>
-    <button class="navbtn" data-p="mp" onclick="nav('mp')"><span class="side-ico">◇</span><span class="lbl">Matérias-primas</span></button>
-    <button class="navbtn" data-p="emb" onclick="nav('emb')"><span class="side-ico">▢</span><span class="lbl">Embalagens</span></button>
-    <button class="navbtn admin-only" data-p="detalhe" onclick="nav('detalhe')"><span class="side-ico">☷</span><span class="lbl">Detalhar · Conf</span></button>
-    <button class="navbtn admin-only" data-p="quadra" onclick="nav('quadra')"><span class="side-ico">▤</span><span class="lbl">Detalhar · Quadra</span></button>
-    <button class="navbtn admin-only" data-p="conc" onclick="nav('conc')"><span class="side-ico">⇆</span><span class="lbl">Conciliar ERP</span></button>
-    <button class="navbtn" data-p="sim" onclick="nav('sim')"><span class="side-ico">⇄</span><span class="lbl">Simulação</span></button>
-    <button class="navbtn" data-p="folha" onclick="nav('folha')"><span class="side-ico">☷</span><span class="lbl">Folha</span></button>
-    <button class="navbtn" data-p="config" onclick="nav('config')"><span class="side-ico">⚙</span><span class="lbl">Configurações</span></button>
+    <div class="side-sec lbl">Painel</div>
+    <button class="navbtn on" data-p="painel" onclick="nav('painel')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></span><span class="lbl lab-d">Painel</span><span class="lab-m">Painel</span></button>
+    <div class="side-sec lbl">Cadastros</div>
+    <button class="navbtn" data-p="produtos" onclick="nav('produtos')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></svg></span><span class="lbl lab-d">Produtos</span><span class="lab-m">Produtos</span></button>
+    <button class="navbtn" data-p="receitas" onclick="nav('receitas')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="lbl lab-d">Receitas</span><span class="lab-m">Receitas</span></button>
+    <button class="navbtn so-desk" data-p="mp" onclick="nav('mp')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-10V3M7 14h10"/></svg></span><span class="lbl lab-d">Matérias-primas</span><span class="lab-m">MP</span></button>
+    <button class="navbtn so-desk" data-p="emb" onclick="nav('emb')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span><span class="lbl lab-d">Embalagens</span><span class="lab-m">Embal.</span></button>
+    <div class="side-sec lbl">Análise</div>
+    <button class="navbtn" data-p="sim" onclick="nav('sim')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="lbl lab-d">Simulação</span><span class="lab-m">Simular</span></button>
+    <button class="navbtn so-desk" data-p="folha" onclick="nav('folha')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="lbl lab-d">Folha</span><span class="lab-m">Folha</span></button>
+    <button class="navbtn admin-only so-desk" data-p="detalhe" onclick="nav('detalhe')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16"/></svg></span><span class="lbl lab-d">Detalhar · Conf</span><span class="lab-m">Detalhar</span></button>
+    <button class="navbtn admin-only so-desk" data-p="quadra" onclick="nav('quadra')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10c0-3 4-5 8-5s8 2 8 5v9H4zM8 10v9M16 10v9"/></svg></span><span class="lbl lab-d">Detalhar · Quadra</span><span class="lab-m">Quadra</span></button>
+    <button class="navbtn admin-only so-desk" data-p="conc" onclick="nav('conc')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><span class="lbl lab-d">Conciliar ERP</span><span class="lab-m">ERP</span></button>
+    <div class="side-sec lbl">Ajustes</div>
+    <button class="navbtn so-desk" data-p="config" onclick="nav('config')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4"/></svg></span><span class="lbl lab-d">Configurações</span><span class="lab-m">Config.</span></button>
+    <button class="navbtn so-desk" data-p="guia" onclick="nav('guia')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></span><span class="lbl lab-d">Guia do app</span><span class="lab-m">Guia</span></button>
+    <button class="navbtn so-cel-nav" id="tab-mais" onclick="abrirMais()"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span><span class="lab-m">Mais</span></button>
     <div class="side-foot">
       <div class="uline">
         <div class="uav" id="uavatar">?</div>
         <div class="uinfo lbl"><div class="uname" id="uname">—</div><div class="urole" id="urole">—</div></div>
       </div>
-      <div style="display:flex;gap:6px;padding:0 2px">
-        <button class="btn btn-sm btn-ghost" onclick="toggleTema()" style="flex:1;padding:7px 0" title="Tema claro/escuro">◐</button>
-        <button class="btn btn-sm btn-ghost lbl" onclick="sair()" style="flex:2">Sair</button>
-      </div>
+      <div style="padding:4px 2px 0"><button class="sair-btn" onclick="sair()">Sair</button></div>
     </div>
   </nav>
 
   <main>
+    <div id="topo-m">
+      <button class="tm-av" id="tm-av" onclick="abrirConta()" aria-label="Sua conta">·</button>
+      <div class="tm-logo" onclick="nav('painel')"><span class="tm-img"></span><small>CUSTOS</small></div>
+      <div class="tm-grupo">
+        <div class="warnwrap" id="warnWrapM"><button class="warnbtn" onclick="toggleAvisos(event,'M')" aria-label="Pendências">&#9888;<span class="warnbadge" id="warnBadgeM">0</span></button><div class="warnpop" id="warnPopM"></div></div>
+        <button class="luabtn lua" onclick="toggleTema()" aria-label="Claro ou escuro">☀</button>
+      </div>
+    </div>
     <div class="topbar">
       <div><h1 id="ptitle">Painel</h1><div class="h1sub" id="psub">—</div></div>
-      <div style="display:flex;align-items:center;gap:13px">
+      <div class="top-r">
         <div class="warnwrap" id="warnWrap">
           <button class="warnbtn" id="warnBtn" onclick="toggleAvisos(event)" title="Pendências">&#9888;<span class="warnbadge" id="warnBadge">0</span></button>
           <div class="warnpop" id="warnPop"></div>
@@ -326,13 +492,21 @@ body.is-admin button.admin-only{display:inline-flex !important;align-items:cente
           <button class="basebtn" data-b="un" onclick="trocarBase('un')">Unidade</button>
           <button class="basebtn" data-b="kg" onclick="trocarBase('kg')">Kg</button>
         </div>
-        <button class="btn btn-sm btn-ghost" onclick="abrirAtalhos()" title="Atalhos de teclado (?)" style="padding:4px 9px;font-size:12px">⌨</button>
-        <div id="freshness" style="font-size:11px;color:var(--muted)"></div>
+        <button class="luabtn kb" onclick="abrirAtalhos()" title="Atalhos de teclado (?)">⌨</button>
+        <button class="luabtn lua" onclick="toggleTema()" aria-label="Claro ou escuro">☀</button>
+        <div id="freshness"></div>
       </div>
     </div>
 
     <!-- PAINEL -->
     <div class="page on" id="page-painel">
+      <div class="hb-grid">
+        <div class="acoes-cel">
+          <button class="ac-aba" onclick="irAbaixoMeta()"><span>Abaixo da meta ›</span><span id="ac-aba-n"></span></button>
+          <div class="ac-card" id="ac-card"></div>
+        </div>
+        <div class="pf" id="pf"></div>
+      </div>
       <div class="grid kpis" id="painel-kpis"></div>
       <div class="sect">Margem por produto</div>
       <div class="tools">
@@ -420,7 +594,7 @@ body.is-admin button.admin-only{display:inline-flex !important;align-items:cente
         <button class="btn btn-sm btn-ghost" onclick="exportarDetalhe()" style="margin-left:auto">⤓ Exportar Excel</button>
       </div>
       <div class="fchips" id="dtChips"></div>
-      <div class="tw"><div class="tscroll"><table class="tdet" id="tbl-detalhe"></table></div></div>
+      <div class="tw planilha"><div class="tscroll"><table class="tdet" id="tbl-detalhe"></table></div></div>
       <div style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6">
         <strong>Un/Pct calc</strong> = Peso Pct ÷ soma das gramaturas. Quando diverge do cadastro em mais de 2%, aparece em amarelo — sinal de gramatura ou peso de pacote errado no Produlog, o que distorce o custo por kg.
       </div>
@@ -462,7 +636,7 @@ body.is-admin button.admin-only{display:inline-flex !important;align-items:cente
         </select>
         <button class="btn btn-sm btn-ghost" onclick="exportarQuadra()" style="margin-left:auto">⤓ Exportar Excel</button>
       </div>
-      <div class="tw"><div class="tscroll"><table class="tdet" id="tbl-quadra"></table></div></div>
+      <div class="tw planilha"><div class="tscroll"><table class="tdet" id="tbl-quadra"></table></div></div>
       <div style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6">
         <strong>Custo do kit (R$/kg)</strong> = soma dos ingredientes ÷ rendimento. <strong>Custo do produto</strong> = peso × custo do kit. Produto marcado <span class="pill p-mut">a peso</span> não tem contagem de unidades: o pacote inteiro é a unidade.
       </div>
@@ -512,7 +686,7 @@ body.is-admin button.admin-only{display:inline-flex !important;align-items:cente
         <button class="btn btn-sm btn-ghost" onclick="folhaExportar()" style="margin-left:auto">⤓ Exportar CSV</button>
       </div>
       <div class="grid kpis" id="fl-kpis"></div>
-      <div class="tw" style="margin-top:13px"><div class="tscroll"><table class="tdet" id="tbl-folha"></table></div></div>
+      <div class="tw planilha" style="margin-top:13px"><div class="tscroll"><table class="tdet" id="tbl-folha"></table></div></div>
       <div style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6">
         <strong>TOTAL</strong> = proventos + FGTS empresa, o que a empresa desembolsa no centro de custo. O INSS patronal não vem detalhado por centro no relatório, então não entra aqui.
         Nada de nome, CPF ou salário individual é guardado — só o agregado por centro de custo.
@@ -639,6 +813,11 @@ body.is-admin button.admin-only{display:inline-flex !important;align-items:cente
         <span id="cfg-status" style="font-size:12px;color:var(--muted);margin-left:11px"></span></div>
       </div>
     </div>
+
+    <!-- GUIA DO APP -->
+    <div class="page" id="page-guia">
+      <div class="gu-wrap"><div class="gu-txt" id="gu-txt"></div><nav class="gu-ind" id="gu-ind"></nav></div>
+    </div>
   </main>
 </div>
 </div>
@@ -718,7 +897,7 @@ window.trocarBase=function(b){
   render();
 };
 
-const TITLES={ painel:['Painel','Visão de custo e margem'], produtos:['Produtos','Ficha, preço de venda e complementos'], receitas:['Receitas','Custo por kg de massas e recheios'], mp:['Matérias-primas','Preço vigente e override manual'], emb:['Embalagens','Valor unitário e uso nos produtos'], detalhe:['Detalhar Custo · Confeitaria','Massa, recheios e embalagem por produto'], quadra:['Detalhar Custo · Quadra','Kit, peso e embalagem por produto'], conc:['Conciliar ERP','Ligar produto do Produlog ao nome do Protheus'], folha:['Folha','Custo de pessoal por centro de custo'], sim:['Simulação','Cenários de preço de matéria-prima'], config:['Configurações','Parâmetros do cálculo de custo'] };
+const TITLES={ guia:['Guia do app','Passo a passo do app de Custos'], painel:['Painel','Visão de custo e margem'], produtos:['Produtos','Ficha, preço de venda e complementos'], receitas:['Receitas','Custo por kg de massas e recheios'], mp:['Matérias-primas','Preço vigente e override manual'], emb:['Embalagens','Valor unitário e uso nos produtos'], detalhe:['Detalhar Custo · Confeitaria','Massa, recheios e embalagem por produto'], quadra:['Detalhar Custo · Quadra','Kit, peso e embalagem por produto'], conc:['Conciliar ERP','Ligar produto do Produlog ao nome do Protheus'], folha:['Folha','Custo de pessoal por centro de custo'], sim:['Simulação','Cenários de preço de matéria-prima'], config:['Configurações','Parâmetros do cálculo de custo'] };
 
 /* ============ UTIL ============ */
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -735,40 +914,28 @@ function slug(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]
 function corMargem(pct){ if(pct==null||!isFinite(pct)) return 'p-mut'; if(pct<0) return 'p-bad'; if(pct<cfg.margemAlvoPct) return 'p-warn'; return 'p-ok'; }
 
 /* ============ TEMA ============ */
-function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('mc_custos_theme',t); }catch(e){} }
+function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('mc_custos_theme',t); }catch(e){} if(typeof pintarLua==='function') pintarLua(); }
 window.toggleTema=function(){ var cur=document.documentElement.getAttribute('data-theme')||'dark'; applyTheme(cur==='dark'?'light':'dark'); };
 (function(){ try{ var t=localStorage.getItem('mc_custos_theme'); applyTheme(t==='light'?'light':'dark'); }catch(e){ applyTheme('dark'); } })();
 
-/* ============ SIDEBAR RETRATIL ============ */
-window.togglePin=function(e){
-  if(e) e.stopPropagation();
-  var s=document.getElementById('sidebar');
-  var on=s.classList.toggle('pin');
-  try{ localStorage.setItem('mc_custos_pin', on?'1':'0'); }catch(err){}
-  var b=document.getElementById('pinBtn');
-  if(b) b.title = on ? 'Soltar menu' : 'Fixar menu aberto';
+/* ============ MENU DO MOLDE (nov/2026) ============
+   Fixo (225px) ou suspenso (64px, só ícones, abre por cima ao passar o mouse).
+   Sem escolha da pessoa, quem decide é a tela: notebook até 1400px abre encolhido.
+   Escolha guardada em mc_custos_pin. */
+function pintarLua(){ var e_=document.documentElement.getAttribute('data-theme')!=='light';
+  document.querySelectorAll('.lua').forEach(function(b){ b.textContent=e_?'☀':'☾'; b.title=e_?'Modo claro':'Modo escuro'; }); }
+window.togglePin=function(on, auto){
+  var s=document.getElementById('sidebar'); if(!s) return;
+  if(typeof on!=='boolean') on=!s.classList.contains('pin');
+  s.classList.toggle('pin', on);
+  var b=document.getElementById('pinBtn'); if(b){ b.textContent=on?'⇤':'⇥'; b.title=on?'Menu suspenso (só ícones)':'Fixar menu aberto'; }
+  if(!auto) try{ localStorage.setItem('mc_custos_pin', on?'1':'0'); }catch(e){}
 };
-(function(){
-  try{
-    if(localStorage.getItem('mc_custos_pin')==='1'){
-      var s=document.getElementById('sidebar'); if(s) s.classList.add('pin');
-    }
-  }catch(e){}
-  // abrir ao encostar na borda esquerda (util em telas grandes)
-  var edge=document.getElementById('sideEdge'), side=document.getElementById('sidebar');
-  if(edge&&side){
-    edge.addEventListener('mouseenter', function(){
-      side.style.width='214px'; side.style.padding='18px 12px';
-      side.querySelectorAll('.lbl').forEach(function(x){ x.style.opacity='1'; });
-      var sair=function(){
-        if(side.classList.contains('pin')) return;
-        side.style.width=''; side.style.padding='';
-        side.querySelectorAll('.lbl').forEach(function(x){ x.style.opacity=''; });
-        side.removeEventListener('mouseleave', sair);
-      };
-      side.addEventListener('mouseleave', sair);
-    });
-  }
+function pinPadrao(){ return window.innerWidth>1400; }
+(function(){ var v=null; try{ v=localStorage.getItem('mc_custos_pin'); }catch(e){}
+  togglePin(v===null ? pinPadrao() : v==='1', true); pintarLua();
+  window.addEventListener('resize', function(){ var w=null; try{ w=localStorage.getItem('mc_custos_pin'); }catch(e){}
+    if(w===null) togglePin(pinPadrao(), true); });
 })();
 
 /* ============ NAV ============ */
@@ -780,8 +947,9 @@ window.nav=function(p){
   document.querySelectorAll('.page').forEach(function(el){ el.classList.remove('on'); });
   var pg=document.getElementById('page-'+p); if(pg) pg.classList.add('on');
   document.querySelectorAll('.navbtn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-p')===p); });
-  document.getElementById('ptitle').textContent=TITLES[p][0];
-  document.getElementById('psub').textContent=TITLES[p][1];
+  document.body.setAttribute('data-pg', p==='painel'?'hoje':p);
+  document.getElementById('ptitle').textContent=(p==='painel')?saudacao():TITLES[p][0];
+  document.getElementById('psub').textContent=(p==='painel')?(dataExtenso()+' · '+TITLES[p][1]):TITLES[p][1];
   try{ localStorage.setItem('mc_custos_page',p); }catch(e){}
   if(typeof grid!=='undefined'){ grid.row=-1; grid.col=-1; grid.modo='celula'; grid.editando=false; _edit=null; }
   window.scrollTo(0,0);
@@ -1203,8 +1371,21 @@ function todosCustos(sim){
 
 /* ============ RENDER ============ */
 /* ===== diagnosticos: tudo que precisa de atencao, num lugar so ===== */
+var NOMES_LEITURA={ custosConfig:'Configurações', custosMP:'Preços manuais de MP', custosEmb:'Valores manuais de embalagem',
+  custosProduto:'Complementos dos produtos', folhaMensal:'Folha', custosCenarios:'Cenários de simulação',
+  materiasPrimas:'Matérias-primas (Produlog)', comprasMP:'Compras de MP (Produlog)', massasList:'Massas (Produlog)',
+  recheiosList:'Recheios (Produlog)', produtosConfeitaria:'Produtos da Confeitaria (Produlog)',
+  quadraProdutosCustom:'Produtos da Quadra (Produlog)', quadraKitsCustom:'Kits da Quadra (Produlog)', embalagens:'Embalagens (Produlog)' };
 function diagnosticos(){
   var out=[];
+  /* dado que não carregou: vermelho e em primeiro (regra dos apps: erro de leitura sempre visível) */
+  var falhas=Object.keys(errosLeitura).filter(function(k){ return k!=='comercialProduto'; });
+  if(falhas.length) out.push({
+    sev:'bad', titulo:(falhas.length===1?'Um dado não carregou':falhas.length+' dados não carregaram'),
+    sub:falhas.map(function(k){ var c=errosLeitura[k]; return (NOMES_LEITURA[k]||k)+': '+(c==='permission-denied'?'sem permissão':c); }).join(' · ')
+        +'. O custo pode sair errado até carregar.',
+    acao:'Ver painel', pagina:'painel'
+  });
   if(!produtos.length && !mps.length) return out;   // ainda carregando
 
   if(!num(cfg.producaoKgMes)) out.push({
@@ -1221,7 +1402,7 @@ function diagnosticos(){
   var usadas=mpsUsadas(), mpSem=0;
   Object.keys(usadas).forEach(function(k){ if(precoBaseMP(k).preco<=0) mpSem++; });
   if(mpSem>0) out.push({
-    sev:'warn', titulo:mpSem+' matéria'+(mpSem>1?'s':'')+'-prima sem preço',
+    sev:'warn', titulo:mpSem+' matéria'+(mpSem>1?'s-primas':'-prima')+' sem preço',
     sub:'Usadas em receitas. O custo dos produtos afetados está subestimado.',
     acao:'Ver matérias-primas', pagina:'mp'
   });
@@ -1229,7 +1410,7 @@ function diagnosticos(){
   var embUso=embUsadas(), embSem=0;
   Object.keys(embUso).forEach(function(k){ if(precoBaseEmb(k).preco<=0) embSem++; });
   if(embSem>0) out.push({
-    sev:'warn', titulo:embSem+' embalagem'+(embSem>1?'ns':'')+' sem valor',
+    sev:'warn', titulo:embSem+' embalage'+(embSem>1?'ns':'m')+' sem valor',
     sub:'Usadas em produtos. O custo de embalagem desses produtos fica de fora.',
     acao:'Ver embalagens', pagina:'emb'
   });
@@ -1294,47 +1475,152 @@ function diagnosticos(){
   });
   return out;
 }
-function renderAvisos(){
-  var wrap=document.getElementById('warnWrap'); if(!wrap) return;
-  var lista=diagnosticos();
+function pintaAviso(suf, lista){
+  var wrap=document.getElementById('warnWrap'+suf); if(!wrap) return;
   if(!lista.length){ wrap.classList.remove('has','open'); return; }
   wrap.classList.add('has');
-  var graves=lista.filter(function(x){ return x.sev==='warn'; }).length;
-  var badge=document.getElementById('warnBadge');
-  badge.textContent=lista.length;
-  badge.style.background = graves ? 'var(--amber)' : 'var(--blue)';
-  badge.style.color = graves ? '#1a1400' : '#fff';
-  document.getElementById('warnBtn').style.color = graves ? 'var(--amber)' : 'var(--blue)';
-  document.getElementById('warnPop').innerHTML=
+  var graves=lista.some(function(x){ return x.sev==='bad'; }), medios=lista.some(function(x){ return x.sev==='warn'; });
+  var cor=graves?'var(--red)':(medios?'var(--amber)':'var(--blue)'), badge=document.getElementById('warnBadge'+suf);
+  badge.textContent=lista.length; badge.style.background=cor; badge.style.color=(!graves&&medios)?'#1a1400':'#fff';
+  var bt=wrap.querySelector('.warnbtn'); if(bt) bt.style.color=cor;
+  document.getElementById('warnPop'+suf).innerHTML=
     '<div class="warnpop-h">'+lista.length+' ponto'+(lista.length>1?'s':'')+' de atenção</div>'+
     lista.map(function(x,i){
-      var cor=x.sev==='warn'?'var(--amber)':'var(--blue)';
+      var c=x.sev==='bad'?'var(--red)':(x.sev==='warn'?'var(--amber)':'var(--blue)');
       return '<div class="warnitem" onclick="irAviso('+i+')">'+
-        '<div class="warndot" style="background:'+cor+'"></div>'+
+        '<div class="warndot" style="background:'+c+'"></div>'+
         '<div style="min-width:0"><div class="warntit">'+esc(x.titulo)+'</div>'+
         '<div class="warnsub">'+esc(x.sub)+'</div>'+
-        '<div class="warngo">'+esc(x.acao)+' \u2192</div></div></div>';
+        '<div class="warngo">'+esc(x.acao)+' →</div></div></div>';
     }).join('');
-  _avisos=lista;
+}
+function renderAvisos(){
+  var lista=diagnosticos(); _avisos=lista;
+  pintaAviso('', lista); pintaAviso('M', lista);
 }
 var _avisos=[];
 window.irAviso=function(i){
   var a=_avisos[i]; if(!a) return;
-  document.getElementById('warnWrap').classList.remove('open');
+  ['warnWrap','warnWrapM'].forEach(function(id){ var w=document.getElementById(id); if(w) w.classList.remove('open'); });
   if(a.filtro){
     var f=document.getElementById('pn-filtro');
     if(f) f.value=a.filtro;
   }
   nav(a.pagina);
 };
-window.toggleAvisos=function(e){
+window.toggleAvisos=function(e, suf){
   if(e) e.stopPropagation();
-  document.getElementById('warnWrap').classList.toggle('open');
+  var w=document.getElementById('warnWrap'+(suf||'')); if(w) w.classList.toggle('open');
 };
 document.addEventListener('click', function(e){
-  var w=document.getElementById('warnWrap');
-  if(w && !w.contains(e.target)) w.classList.remove('open');
+  ['warnWrap','warnWrapM'].forEach(function(id){ var w=document.getElementById(id); if(w && !w.contains(e.target)) w.classList.remove('open'); });
 });
+
+/* ============ TELA INICIAL (molde nov/2026): saudação, ações em bolinhas, "Para fazer hoje" ============ */
+var _nomeSessao='';
+function saudacao(){
+  var h=new Date().getHours(), t=h<12?'Bom dia':(h<18?'Boa tarde':'Boa noite');
+  var n=String(_nomeSessao||'').trim().split(/[ .@]/)[0];
+  return n ? t+', '+n.charAt(0).toUpperCase()+n.slice(1) : t;
+}
+function dataExtenso(){
+  try{ var t=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}); return t.charAt(0).toUpperCase()+t.slice(1); }
+  catch(e){ return new Date().toLocaleDateString('pt-BR'); }
+}
+var ICO={
+  sim:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  produtos:'<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
+  mp:'<path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-10V3M7 14h10"/>',
+  emb:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
+  lua:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  apps:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+  guia:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
+  sair:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>'
+};
+function svgI(n, w){ return '<svg width="'+(w||21)+'" height="'+(w||21)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'; }
+function renderHome(){
+  var t=document.getElementById('ptitle'); if(t) t.textContent=saudacao();
+  var card=document.getElementById('ac-card'); if(!card) return;
+  var b='<button class="ac-b p" onclick="nav(\'sim\')"><i>'+svgI('sim',23)+'</i>Simular</button>'
+    +'<button class="ac-b" onclick="nav(\'produtos\')"><i>'+svgI('produtos')+'</i>Produtos</button>';
+  if(abasOcultas.indexOf('mp')<0) b+='<button class="ac-b" onclick="nav(\'mp\')"><i>'+svgI('mp')+'</i>Matérias</button>';
+  if(abasOcultas.indexOf('emb')<0) b+='<button class="ac-b" onclick="nav(\'emb\')"><i>'+svgI('emb')+'</i>Embalagens</button>';
+  card.innerHTML=b;
+  var abaixo=0, neg=0;
+  todosCustos(null).forEach(function(c){
+    if((c.extra||{}).ativo===false || !c.temPreco || c.fichaIncompleta || c.margemPct==null) return;
+    if(c.margemPct<0) neg++; else if(c.margemPct<cfg.margemAlvoPct) abaixo++;
+  });
+  var n=document.getElementById('ac-aba-n'); if(n) n.textContent=produtos.length?((abaixo+neg)+' produto'+((abaixo+neg)===1?'':'s')):'';
+  var pf=document.getElementById('pf'); if(!pf) return;
+  var l=_avisos;
+  pf.innerHTML='<div class="pf-tit">Para fazer hoje</div>'+(l.length
+    ? l.map(function(x,i){ var c=x.sev==='bad'?'var(--red)':(x.sev==='warn'?'var(--amber)':'var(--blue)');
+        return '<div class="pf-it" onclick="irAviso('+i+')"><span class="pf-dot" style="background:'+c+'"></span><div><div class="pf-t">'+esc(x.titulo)+'</div><div class="pf-s">'+esc(x.sub)+'</div></div></div>'; }).join('')
+    : '<div class="pf-ok">✓ Nada pendente agora.</div>');
+}
+window.irAbaixoMeta=function(){ var f=document.getElementById('pn-filtro'); if(f) f.value='abaixo'; render();
+  var t=document.getElementById('tbl-prod'); if(t) try{ t.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} };
+
+/* ============ LISTAS: "Mostrar mais" no fim e cartões no celular ============
+   A página rola (sem rolagem dentro da caixa). Mostra de 80 em 80 linhas; o resto
+   fica a um clique. No celular cada linha vira um cartão, com o nome da coluna
+   ao lado do valor (data-l). As planilhas largas (Detalhar, Folha) ficam de fora. */
+var TAB_LISTA={ painel:'tbl-prod', produtos:'tbl-produtos', receitas:'tbl-receitas', mp:'tbl-mp', emb:'tbl-emb', conc:'tbl-conc', sim:'tbl-sim' };
+var LOTE_LIN=80, _limLin={};
+function posTabela(){
+  var id=TAB_LISTA[pagina]; if(!id) return;
+  var t=document.getElementById(id); if(!t) return;
+  var hs=[].slice.call(t.querySelectorAll('thead tr:last-child th')).map(function(th){ return th.textContent.replace(/[▲-▿↕↑↓]/g,'').trim(); });
+  var lim=_limLin[pagina]||LOTE_LIN, n=0;
+  [].slice.call(t.querySelectorAll('tbody tr')).forEach(function(tr){
+    var dados=!tr.querySelector('td[colspan]');
+    if(dados) n++;
+    if(dados && n>lim){ tr.remove(); return; }
+    [].forEach.call(tr.children, function(td,i){ if(hs[i]) td.setAttribute('data-l', hs[i]); });
+    var nm=tr.querySelector('.nm'); if(nm) nm.classList.add('cel-t');
+  });
+  var box=t.closest('.tw'); if(!box) return;
+  var m=box.nextElementSibling;
+  if(!m || !m.classList.contains('mais-wrap')){ m=document.createElement('div'); m.className='mais-wrap'; box.parentNode.insertBefore(m, box.nextSibling); }
+  m.innerHTML = n>lim ? '<button class="mais-lin" onclick="mostrarMaisLin()">Mostrar mais ('+(n-lim).toLocaleString('pt-BR')+' de '+n.toLocaleString('pt-BR')+')</button>' : '';
+}
+window.mostrarMaisLin=function(){ _limLin[pagina]=(_limLin[pagina]||LOTE_LIN)+LOTE_LIN; render(); };
+
+/* ============ CONTA (bolinha do topo no celular) e "Mais" ============ */
+window.abrirConta=function(){
+  var e_=document.documentElement.getAttribute('data-theme')!=='light';
+  var base='<div class="conta-base"><span>Ver valores por</span><div class="baseseg">'
+    +[['pct','Pacote'],['un','Unidade'],['kg','Kg']].map(function(x){ return '<button class="basebtn'+(baseVis===x[0]?' on':'')+'" onclick="trocarBase(\''+x[0]+'\');abrirConta()">'+x[1]+'</button>'; }).join('')+'</div></div>';
+  modal({ titulo:esc(_nomeSessao||'Sua conta'), sub:esc(sessaoEmail)+' · '+esc((document.getElementById('urole')||{}).textContent||''),
+    body:base+'<div class="conta-l">'
+      + '<button class="conta-b" onclick="toggleTema();fecharModal();">'+svgI('lua',19)+(e_?'Modo claro':'Modo escuro')+'</button>'
+      + '<button class="conta-b" onclick="fecharModal();nav(\'guia\')">'+svgI('guia',19)+'Guia do app</button>'
+      + '<button class="conta-b" onclick="location.href=\'https://monte-castelo-ind.github.io/\'">'+svgI('apps',19)+'Lista de apps</button>'
+      + '<button class="conta-b sair" onclick="sair()">'+svgI('sair',19)+'Sair do app</button></div>'
+      + '<div class="conta-info">'+(ultimaCarga?'Dados de '+esc(ultimaCarga):'')+'</div>' });
+};
+window.abrirMais=function(){
+  var bs=[].slice.call(document.querySelectorAll('#sidebar .navbtn[data-p]')).filter(function(b){
+    return !b.classList.contains('oculta') && (!b.classList.contains('admin-only') || currentRole==='admin'); });
+  modal({ titulo:'Mais', sub:esc(_nomeSessao||''),
+    body:'<div class="conta-l">'+bs.map(function(b){ var ic=b.querySelector('.side-ico'), lb=b.querySelector('.lab-d');
+        return '<button class="conta-b" onclick="fecharModal();nav(\''+b.getAttribute('data-p')+'\')">'+(ic?ic.innerHTML:'')+esc(lb?lb.textContent:'')+'</button>'; }).join('')
+      + '<button class="conta-b sair" onclick="sair()">'+svgI('sair',19)+'Sair do app</button></div>' });
+};
+
+/* ============ GUIA DO APP ============
+   Passo a passo de cada tela. Mudou uma tela? Atualize também a seção dela aqui. */
+var GUIA_SECOES=[["g1", "Para que serve"], ["g2", "Painel (tela inicial)"], ["g3", "Produtos"], ["g4", "Receitas, Matérias-primas e Embalagens"], ["g5", "Simulação"], ["g6", "Folha"], ["g7", "Detalhar e Conciliar ERP (administração)"], ["g8", "Configurações"], ["g9", "Aviso ⚠ e erros"], ["g10", "Celular e atalhos"]];
+var GUIA_HTML="<section class=\"gu-sec\" id=\"g1\"><h2>1. Para que serve</h2><p>O app de Custos mostra quanto custa fazer cada produto da Confeitaria e da Quadra e quanto sobra de margem no preço de venda. Ele junta três fontes:</p>\n<ul><li><b>Produlog</b>: ficha técnica, receitas (massas, recheios e kits), matérias-primas, compras e embalagens;</li>\n<li><b>ERP</b>: preço praticado e volume vendido de cada produto (o robô grava todo dia);</li>\n<li><b>o próprio Custos</b>: preço de venda, preços manuais, custos de conversão, despesas e meta.</li></ul>\n<div class=\"gu-dica\">Nada aqui altera o Produlog nem o ERP. O que você grava no Custos vale só para o cálculo de custo.</div></section><section class=\"gu-sec\" id=\"g2\"><h2>2. Painel (tela inicial)</h2><p>Abre com a saudação e a data. Logo abaixo:</p>\n<ul><li><b>Ações em bolinhas</b>: atalhos para Simular, Produtos, Matérias-primas e Embalagens. A aba de cima mostra quantos produtos estão abaixo da meta; tocar nela filtra a lista.</li>\n<li><b>Para fazer hoje</b>: as mesmas pendências do aviso ⚠ do topo (matéria-prima sem preço, produto sem par no ERP, margem negativa…). Clique no item para ir direto à tela certa.</li>\n<li><b>Números do topo</b> e a lista <b>Margem por produto</b>, com busca e filtros (abaixo da meta, margem negativa, sem preço, ficha incompleta, ativos/inativos, setor e classe).</li></ul>\n<p>Clique no nome da coluna para ordenar. Clique na linha para abrir o produto com o custo aberto em partes.</p>\n<div class=\"gu-dica\"><b>Ver por: Pacote · Unidade · Kg</b> (no topo, ou na bolinha da conta no celular) muda só a unidade em que os valores aparecem. O cálculo é o mesmo.</div></section><section class=\"gu-sec\" id=\"g3\"><h2>3. Produtos</h2><p>A ficha (massa, recheio, gramaturas, peso do pacote) vem do Produlog. Aqui você completa o que falta para o custo: <b>preço de venda</b>, <b>embalagem</b> e <b>fator de mão de obra</b>.</p>\n<p>Sem preço digitado, o app usa o <b>preço praticado no ERP</b> na janela escolhida em Configurações.</p></section><section class=\"gu-sec\" id=\"g4\"><h2>4. Receitas, Matérias-primas e Embalagens</h2><ul><li><b>Receitas</b>: custo por kg de cada massa e recheio, somando as matérias-primas pelo preço vigente.</li>\n<li><b>Matérias-primas</b>: preço vigente de cada uma e de onde ele veio (planilha do Produlog, compras ou manual). Um <b>preço manual</b> gravado aqui tem prioridade sobre o resto.</li>\n<li><b>Embalagens</b>: valor de cada embalagem (cadastro do Produlog) e onde é usada. Dá para sobrepor o valor.</li></ul>\n<div class=\"gu-dica\">Matéria-prima ou embalagem sem preço deixa o custo menor que o real: elas aparecem no aviso ⚠.</div></section><section class=\"gu-sec\" id=\"g5\"><h2>5. Simulação</h2><p>Testa “e se” sem mexer em nada de verdade:</p>\n<ul><li><b>Reajuste global</b> em todas as matérias-primas e no preço de venda (em %);</li>\n<li><b>Ajustar MP específica</b> para mudar só um item;</li>\n<li><b>Impacto por produto</b>: quanto cada produto muda, em R$ por mês e em %, e a margem simulada.</li></ul>\n<p>Use <b>Salvar cenário</b> para guardar uma simulação e voltar nela depois; <b>Novo</b> começa do zero.</p></section><section class=\"gu-sec\" id=\"g6\"><h2>6. Folha</h2><p>Custo de pessoal por centro de custo, lido do PDF do <b>Extrato Mensal</b> que a contabilidade manda. Escolha o PDF, confira os dias úteis do mês e grave. Só o total por centro de custo é guardado: nada de nome, CPF ou salário individual.</p></section><section class=\"gu-sec\" id=\"g7\"><h2>7. Detalhar e Conciliar ERP (administração)</h2><ul><li><b>Detalhar · Conf</b> e <b>Detalhar · Quadra</b>: planilhas largas com o custo de matéria-prima e embalagem por unidade, com massa e recheios abertos. Têm filtros e exportação para Excel.</li>\n<li><b>Conciliar ERP</b>: o ERP não manda código de produto, então o app casa pelo nome. Aqui você liga na mão o que ficou sem par (vale para sempre) ou marca para ignorar.</li></ul>\n<div class=\"gu-dica\">As planilhas largas rolam dentro da própria caixa: são muitas colunas para caber na tela.</div></section><section class=\"gu-sec\" id=\"g8\"><h2>8. Configurações</h2><ul><li><b>Preço de venda do ERP</b>: a janela de meses usada para calcular o preço praticado.</li>\n<li><b>Preço das matérias-primas</b>: menor, média ou maior entre fornecedores, e a perda/quebra sobre a MP.</li>\n<li><b>Custos de conversão</b>: mão de obra e custos fixos por mês e a produção em kg/mês (base do rateio).</li>\n<li><b>Despesas sobre a venda</b>: impostos, comissão e frete.</li>\n<li><b>Meta</b>: margem líquida alvo. Abaixo dela o produto fica amarelo.</li></ul>\n<p>Só quem tem permissão de edição grava as configurações.</p></section><section class=\"gu-sec\" id=\"g9\"><h2>9. Aviso ⚠ e erros</h2><p>O ⚠ no topo junta tudo que precisa de atenção. Vermelho é grave (por exemplo, um dado que não carregou), âmbar é atenção, azul é informação. Cada item leva à tela certa.</p>\n<p>Se aparecer <b>“não carregou”</b>, o app diz qual dado e por quê. Feche a aba e abra de novo (ou Ctrl+Shift+R); se continuar, avise a diretoria.</p></section><section class=\"gu-sec\" id=\"g10\"><h2>10. Celular e atalhos</h2><p>No celular: bolinha da conta no canto (claro/escuro, ver valores por pacote/unidade/kg, lista de apps e Sair), barra de baixo com Painel, Produtos, Receitas e Simular, e <b>Mais</b> com as outras telas. As listas viram cartões.</p>\n<p>No computador, o botão ⌨ mostra os atalhos de teclado: setas movem o cursor, <span class=\"kbd\">Enter</span> abre a linha, <span class=\"kbd\">F2</span> edita, <span class=\"kbd\">/</span> vai para a busca e <span class=\"kbd\">1</span>…<span class=\"kbd\">7</span> trocam de tela. O menu do lado pode ficar fixo ou só com ícones (botão ⇤).</p></section>";
+function renderGuia(){
+  var txt=document.getElementById('gu-txt');
+  if(txt && !txt.innerHTML) txt.innerHTML='<div class="gu-topo"><div><b>Guia do app de Custos</b><div class="mini">Passo a passo · versão de 30/11/2026</div></div></div>'+GUIA_HTML;
+  var ind=document.getElementById('gu-ind');
+  if(ind && !ind.innerHTML) ind.innerHTML='<div class="gu-ind-t">Neste guia</div>'+GUIA_SECOES.map(function(x,i){
+    return '<button class="gu-li" onclick="guiaIr(\''+x[0]+'\')"><span>'+(i+1)+'</span>'+esc(x[1])+'</button>'; }).join('');
+}
+window.guiaIr=function(id){ var e=document.getElementById(id); if(e) try{ e.scrollIntoView({block:'start',behavior:'smooth'}); }catch(x){} };
 
 function render(){
   if(!currentAtivo) return;
@@ -1352,6 +1638,9 @@ function render(){
   else if(pagina==='quadra') renderQuadra();
   else if(pagina==='conc') renderConc();
   else if(pagina==='config') renderConfig();
+  else if(pagina==='guia') renderGuia();
+  try{ posTabela(); }catch(e){ console.warn('lista:', e); }
+  if(pagina==='painel') try{ renderHome(); }catch(e){ console.warn('tela inicial:', e); }
   if(typeof aplicarCursor==='function' && !grid.editando) aplicarCursor();
 }
 window.render=render;
@@ -3499,6 +3788,7 @@ function liberar(d){
   document.getElementById('uname').textContent=nome;
   document.getElementById('urole').textContent=(currentRole==='admin'?'Administrador':(podeEditar?'Custos · edição':'Custos · leitura'));
   document.getElementById('uavatar').textContent=(nome||'?').trim().charAt(0).toUpperCase();
+  _nomeSessao=nome; (function(){ var av=document.getElementById('tm-av'); if(av) av.textContent=(nome||'?').trim().charAt(0).toUpperCase(); })();
   document.body.classList.toggle('is-admin', currentRole==='admin');
   document.querySelectorAll('.basebtn').forEach(function(el){
     el.classList.toggle('on', el.getAttribute('data-b')===baseVis);
